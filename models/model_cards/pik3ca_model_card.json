@@ -1,0 +1,74 @@
+{
+  "model_name": "TNBC-Scout PIK3CA pIC50 Predictor",
+  "target": "PIK3CA",
+  "target_description": "PI3K catalytic subunit alpha - Key enzyme in PI3K/AKT signaling pathway. Commonly altered in breast cancer.",
+  "version": "2.0.0",
+  "created": "2025-12-22T16:18:53.627872",
+  "best_algorithm": "Ensemble",
+  "all_algorithms": [
+    "DNN",
+    "XGBoost",
+    "LightGBM",
+    "Ensemble"
+  ],
+  "features": {
+    "type": "Morgan Fingerprint",
+    "radius": 2,
+    "bits": 2048
+  },
+  "training_config": {
+    "epochs": 100,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "hidden_dims": [
+      1024,
+      512,
+      256,
+      128
+    ],
+    "dropout": 0.3,
+    "early_stopping_patience": 15
+  },
+  "training_data": {
+    "source": "ChEMBL",
+    "n_compounds": 6366,
+    "n_train": 4455,
+    "n_val": 957,
+    "n_test": 954,
+    "split_method": "Scaffold split"
+  },
+  "performance": {
+    "DNN": {
+      "test_r2": 0.6099932363852718,
+      "test_rmse": 0.7416045903449738
+    },
+    "XGBoost": {
+      "test_r2": 0.6582699690960536,
+      "test_rmse": 0.6941892960805794
+    },
+    "LightGBM": {
+      "test_r2": 0.6280780571162157,
+      "test_rmse": 0.7242062039205719
+    },
+    "Ensemble": {
+      "test_r2": 0.6655029530977097,
+      "test_rmse": 0.686803475062209
+    }
+  },
+  "best_model_metrics": {
+    "test_r2": 0.6655029530977097,
+    "test_rmse": 0.686803475062209
+  },
+  "intended_use": "Research prioritization of compounds for TNBC drug discovery",
+  "limitations": [
+    "Trained on in vitro IC50 data only",
+    "Does not account for ADMET properties",
+    "Performance varies by chemical series",
+    "Not validated for clinical predictions"
+  ],
+  "ethical_considerations": [
+    "For research use only, not for clinical decision making",
+    "Results should be validated experimentally",
+    "Model reflects biases in training data"
+  ]
+}

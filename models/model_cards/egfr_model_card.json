@@ -1,0 +1,74 @@
+{
+  "model_name": "TNBC-Scout EGFR pIC50 Predictor",
+  "target": "EGFR",
+  "target_description": "Epidermal Growth Factor Receptor - Receptor tyrosine kinase important in cell growth signaling. Relevant in subsets of TNBC.",
+  "version": "2.0.0",
+  "created": "2025-12-22T16:17:02.656216",
+  "best_algorithm": "Ensemble",
+  "all_algorithms": [
+    "DNN",
+    "XGBoost",
+    "LightGBM",
+    "Ensemble"
+  ],
+  "features": {
+    "type": "Morgan Fingerprint",
+    "radius": 2,
+    "bits": 2048
+  },
+  "training_config": {
+    "epochs": 100,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "hidden_dims": [
+      1024,
+      512,
+      256,
+      128
+    ],
+    "dropout": 0.3,
+    "early_stopping_patience": 15
+  },
+  "training_data": {
+    "source": "ChEMBL",
+    "n_compounds": 10502,
+    "n_train": 7316,
+    "n_val": 1577,
+    "n_test": 1609,
+    "split_method": "Scaffold split"
+  },
+  "performance": {
+    "DNN": {
+      "test_r2": 0.5304564881021775,
+      "test_rmse": 0.966690930621936
+    },
+    "XGBoost": {
+      "test_r2": 0.6082258822438354,
+      "test_rmse": 0.883014007184761
+    },
+    "LightGBM": {
+      "test_r2": 0.6092376287982479,
+      "test_rmse": 0.8818730896616988
+    },
+    "Ensemble": {
+      "test_r2": 0.6098941939505877,
+      "test_rmse": 0.8811319095981357
+    }
+  },
+  "best_model_metrics": {
+    "test_r2": 0.6098941939505877,
+    "test_rmse": 0.8811319095981357
+  },
+  "intended_use": "Research prioritization of compounds for TNBC drug discovery",
+  "limitations": [
+    "Trained on in vitro IC50 data only",
+    "Does not account for ADMET properties",
+    "Performance varies by chemical series",
+    "Not validated for clinical predictions"
+  ],
+  "ethical_considerations": [
+    "For research use only, not for clinical decision making",
+    "Results should be validated experimentally",
+    "Model reflects biases in training data"
+  ]
+}

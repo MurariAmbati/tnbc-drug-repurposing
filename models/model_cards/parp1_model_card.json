@@ -1,0 +1,74 @@
+{
+  "model_name": "TNBC-Scout PARP1 pIC50 Predictor",
+  "target": "PARP1",
+  "target_description": "Poly(ADP-ribose) polymerase 1 - DNA damage repair enzyme. Key target for synthetic lethality in BRCA-mutant cancers including TNBC.",
+  "version": "2.0.0",
+  "created": "2025-12-22T16:14:45.015411",
+  "best_algorithm": "Ensemble",
+  "all_algorithms": [
+    "DNN",
+    "XGBoost",
+    "LightGBM",
+    "Ensemble"
+  ],
+  "features": {
+    "type": "Morgan Fingerprint",
+    "radius": 2,
+    "bits": 2048
+  },
+  "training_config": {
+    "epochs": 100,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "hidden_dims": [
+      1024,
+      512,
+      256,
+      128
+    ],
+    "dropout": 0.3,
+    "early_stopping_patience": 15
+  },
+  "training_data": {
+    "source": "ChEMBL",
+    "n_compounds": 3346,
+    "n_train": 2341,
+    "n_val": 503,
+    "n_test": 502,
+    "split_method": "Scaffold split"
+  },
+  "performance": {
+    "DNN": {
+      "test_r2": 0.5911852512880265,
+      "test_rmse": 0.6874735934179171
+    },
+    "XGBoost": {
+      "test_r2": 0.6349538574699778,
+      "test_rmse": 0.6496308268319405
+    },
+    "LightGBM": {
+      "test_r2": 0.6024551429866951,
+      "test_rmse": 0.6779314989630892
+    },
+    "Ensemble": {
+      "test_r2": 0.659945835425359,
+      "test_rmse": 0.6269989194873551
+    }
+  },
+  "best_model_metrics": {
+    "test_r2": 0.659945835425359,
+    "test_rmse": 0.6269989194873551
+  },
+  "intended_use": "Research prioritization of compounds for TNBC drug discovery",
+  "limitations": [
+    "Trained on in vitro IC50 data only",
+    "Does not account for ADMET properties",
+    "Performance varies by chemical series",
+    "Not validated for clinical predictions"
+  ],
+  "ethical_considerations": [
+    "For research use only, not for clinical decision making",
+    "Results should be validated experimentally",
+    "Model reflects biases in training data"
+  ]
+}

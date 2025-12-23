@@ -1,0 +1,2 @@
+SMILES,PARP1_pIC50,PARP1_IC50,PARP1_std,PARP1_MaxSim,PARP1_Conf,EGFR_pIC50,EGFR_IC50,EGFR_std,EGFR_MaxSim,EGFR_Conf,PIK3CA_pIC50,PIK3CA_IC50,PIK3CA_std,PIK3CA_MaxSim,PIK3CA_Conf,MW,LogP,HBD,HBA,TPSA,RotBonds,Lipinski_Violations,Avg_pIC50,Max_pIC50,Avg_Std,Min_Sim,Best_Target,Overall_Conf
+Clc1ccc(cc1)C(=O)Nc2ccc(O)cc2,4.49,32.5 µM,0.15,0.29,🔴 Low,5.18,6.6 µM,0.07,0.24,🔴 Low,5.47,3.4 µM,0.23,0.35,🟡 Medium,247.7,3.3,2,2,49.3,2,0,5.05,5.47,0.15,0.24,PIK3CA,🔴 Low
